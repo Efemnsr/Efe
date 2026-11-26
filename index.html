@@ -35,41 +35,6 @@
             position: relative;
         }
 
-        #princess-bg-ticker {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
-            display: none;
-            opacity: 0.05;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .ticker-row {
-            white-space: nowrap;
-            font-size: 2rem;
-            font-weight: 800;
-            color: var(--accent);
-            text-transform: uppercase;
-            animation: tickerScroll 25s linear infinite;
-            flex-shrink: 0;
-        }
-
-        .ticker-row:nth-child(even) {
-            animation-direction: reverse;
-            animation-duration: 30s;
-        }
-
-        @keyframes tickerScroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-
         #splash-screen {
             position: fixed;
             top: 0;
@@ -314,6 +279,11 @@
             font-weight: 700;
         }
 
+        .locked-badge {
+            color: #f87171;
+            letter-spacing: 0.08em;
+        }
+
         .table-responsive {
             width: 100%;
             overflow-x: hidden;
@@ -438,21 +408,6 @@
 </head>
 <body>
 
-    <div id="princess-bg-ticker">
-        <div class="ticker-row">Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • </div>
-        <div class="ticker-row">Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • </div>
-        <div class="ticker-row">Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • </div>
-        <div class="ticker-row">Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • </div>
-        <div class="ticker-row">Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • </div>
-        <div class="ticker-row">Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • </div>
-        <div class="ticker-row">Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • </div>
-        <div class="ticker-row">Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • </div>
-        <div class="ticker-row">Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • </div>
-        <div class="ticker-row">Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • </div>
-        <div class="ticker-row">Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • </div>
-        <div class="ticker-row">Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • Seni çok seviyorum kurban olduğum • </div>
-    </div>
-
     <div id="splash-screen" onclick="showSelector()">
         <div class="splash-content">
             <h1>Hoş Geldin, Efe</h1>
@@ -470,10 +425,10 @@
                     <i class="fa-solid fa-user-shield"></i> Efe
                 </button>
                 <button class="profile-btn" onclick="selectProfile('sultan')">
-                    <i class="fa-solid fa-heart"></i> Prenses
+                    <i class="fa-solid fa-lock"></i> ERİŞİM DIŞI
                 </button>
                 <button class="profile-btn" onclick="selectProfile('ortak')">
-                    <i class="fa-solid fa-users"></i> Ortak
+                    <i class="fa-solid fa-lock"></i> ERİŞİM DIŞI
                 </button>
             </div>
         </div>
@@ -489,20 +444,19 @@
         <div class="grid-container">
             <div class="card" id="countdown-card">
                 <h2><i class="fa-solid fa-hourglass-half"></i> Özel Günler & Geri Sayım</h2>
-                
-                <div class="countdown-item">
-                    <div class="countdown-title" id="lbl-main-timer">Sevgili Olma Tarihi ❤️</div>
-                    <div class="event-date-info" id="info-sevgili">Başlangıç: 8 Mart 2026</div>
-                    <div class="countdown-timer" id="timer-sevgili">Hesaplanıyor...</div>
+
+                <div class="countdown-item" id="rel-countdown-item">
+                    <div class="countdown-title" id="lbl-main-timer">ERİŞİM DIŞI</div>
+                    <div class="event-date-info" id="info-sevgili">ERİŞİM DIŞI</div>
+                    <div class="countdown-timer locked-badge" id="timer-sevgili">ERİŞİM DIŞI</div>
                 </div>
 
                 <div class="countdown-item" id="dogum-countdown-item">
-                    <div class="countdown-title" id="title-dogum">Sevgilimin Doğum Günü 🎂</div>
-                    <div class="event-date-info" id="info-dogum">Doğum Tarihi: 26 Eylül</div>
-                    <div class="countdown-timer" id="timer-dogum">Hesaplanıyor...</div>
+                    <div class="countdown-title" id="title-dogum">ERİŞİM DIŞI</div>
+                    <div class="event-date-info" id="info-dogum">ERİŞİM DIŞI</div>
+                    <div class="countdown-timer locked-badge" id="timer-dogum">ERİŞİM DIŞI</div>
                 </div>
 
-                <!-- Ortak Mod İçin Efe'nin Doğum Günü Kutusu -->
                 <div class="countdown-item" id="efe-dogum-countdown-item" style="display: none;">
                     <div class="countdown-title">Benim Doğum Günüm 🥳</div>
                     <div class="event-date-info" id="info-efe-dogum">Doğum Tarihi: 9 Ağustos</div>
@@ -522,7 +476,6 @@
                 </div>
             </div>
 
-            <!-- Ortak Özel: "Saat Kaçta Çıkacaksın?" Asistanı -->
             <div class="card full-width" id="exit-assistant-card" style="display: none;">
                 <h2><i class="fa-solid fa-clock"></i> Bugün "Saat Kaçta Çıkacaksın?" Asistanı</h2>
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: center; margin-top: 5px;">
@@ -531,8 +484,8 @@
                         <div id="efe-today-status" style="font-size: 0.8rem; color: var(--text-main); line-height: 1.4;">Hesaplanıyor...</div>
                     </div>
                     <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--card-border); padding: 12px; border-radius: 10px;">
-                        <div style="font-size: 0.85rem; font-weight: 600; color: var(--accent); margin-bottom: 6px;"><i class="fa-solid fa-heart"></i> Prenses (Bugün)</div>
-                        <div id="prenses-today-status" style="font-size: 0.8rem; color: var(--text-main); line-height: 1.4;">Hesaplanıyor...</div>
+                        <div style="font-size: 0.85rem; font-weight: 600; color: #f87171; margin-bottom: 6px;"><i class="fa-solid fa-lock"></i> ERİŞİM DIŞI</div>
+                        <div id="prenses-today-status" class="locked-badge" style="font-size: 0.8rem; line-height: 1.4;">ERİŞİM DIŞI</div>
                     </div>
                 </div>
             </div>
@@ -551,9 +504,7 @@
                                 <th>Cum</th>
                             </tr>
                         </thead>
-                        <tbody id="schedule-tbody">
-                            <!-- Dinamik doldurulacak -->
-                        </tbody>
+                        <tbody id="schedule-tbody"></tbody>
                     </table>
                 </div>
             </div>
@@ -592,18 +543,18 @@
             ["17:10 - 17:50", "-", "-", "İNTERNET PROGRAMCILIĞI<br><span class='lesson-loc'>ED-K1-7</span>", "-", "-"]
         ];
 
-        const prensesSchedule = [
-            ["09:00 - 09:40", "-", "-", "-", "-", "İNGİLİZCE OKUMA<br><span class='lesson-loc'>AKILLI SINIF</span>"],
-            ["09:50 - 10:30", "-", "VERİ YAPILARI<br><span class='lesson-loc'>LAB4</span>", "VERİ YAPILARI<br><span class='lesson-loc'>LAB4</span>", "FİNANSAL YÖN.<br><span class='lesson-loc'>D16</span>", "İNGİLİZCE OKUMA<br><span class='lesson-loc'>AKILLI SINIF</span>"],
-            ["10:40 - 11:20", "BİLGİ TEKNOLOJİ<br><span class='lesson-loc'>LAB4</span>", "VERİ YAPILARI<br><span class='lesson-loc'>LAB4</span>", "VERİ YAPILARI<br><span class='lesson-loc'>LAB4</span>", "FİNANSAL YÖN.<br><span class='lesson-loc'>D16</span>", "İNGİLİZCE I<br><span class='lesson-loc'>AKILLI SINIF</span>"],
-            ["11:30 - 12:10", "BİLGİ TEKNOLOJİ<br><span class='lesson-loc'>LAB4</span>", "VERİ YAPILARI<br><span class='lesson-loc'>LAB4</span>", "VERİ YAPILARI<br><span class='lesson-loc'>LAB4</span>", "-", "İNGİLİZCE I<br><span class='lesson-loc'>AKILLI SINIF</span>"],
-            ["13:00 - 13:40", "-", "-", "MALİYET MUH.<br><span class='lesson-loc'>D16</span>", "YÖN. VE ORG.<br><span class='lesson-loc'>D16</span>", "-"],
-            ["13:50 - 14:30", "-", "-", "MALİYET MUH.<br><span class='lesson-loc'>D16</span>", "YÖN. VE ORG.<br><span class='lesson-loc'>D16</span>", "-"],
-            ["14:40 - 15:20", "TEK. VE TOPLUM<br><span class='lesson-loc'>D17</span>", "İSTATİSTİK I<br><span class='lesson-loc'>D17</span>", "MALİYET MUH.<br><span class='lesson-loc'>D16</span>", "KARİYER PL.<br><span class='lesson-loc'>D16</span>", "-"],
-            ["15:30 - 16:10", "TEK. VE TOPLUM<br><span class='lesson-loc'>D17</span>", "İSTATİSTİK I<br><span class='lesson-loc'>D17</span>", "-", "-", "-"],
-            ["16:20 - 17:00", "İŞ SAĞ. VE GÜV.<br><span class='lesson-loc'>D16</span>", "İSTATİSTİK I<br><span class='lesson-loc'>D17</span>", "-", "-", "-"],
-            ["17:10 - 17:50", "İŞ SAĞ. VE GÜV.<br><span class='lesson-loc'>D16</span>", "-", "-", "-", "DİJİTAL MEDYA (Online)<br><span class='lesson-loc'>OSD24</span>"],
-            ["18:00 - 18:40", "-", "-", "-", "-", "DİJİTAL MEDYA (Online)<br><span class='lesson-loc'>OSD24</span>"]
+        const lockedSchedule = [
+            ["09:00 - 09:40", "ERİŞİM DIŞI", "ERİŞİM DIŞI", "ERİŞİM DIŞI", "ERİŞİM DIŞI", "ERİŞİM DIŞI"],
+            ["09:50 - 10:30", "ERİŞİM DIŞI", "ERİŞİM DIŞI", "ERİŞİM DIŞI", "ERİŞİM DIŞI", "ERİŞİM DIŞI"],
+            ["10:40 - 11:20", "ERİŞİM DIŞI", "ERİŞİM DIŞI", "ERİŞİM DIŞI", "ERİŞİM DIŞI", "ERİŞİM DIŞI"],
+            ["11:30 - 12:10", "ERİŞİM DIŞI", "ERİŞİM DIŞI", "ERİŞİM DIŞI", "ERİŞİM DIŞI", "ERİŞİM DIŞI"],
+            ["13:00 - 13:40", "ERİŞİM DIŞI", "ERİŞİM DIŞI", "ERİŞİM DIŞI", "ERİŞİM DIŞI", "ERİŞİM DIŞI"],
+            ["13:50 - 14:30", "ERİŞİM DIŞI", "ERİŞİM DIŞI", "ERİŞİM DIŞI", "ERİŞİM DIŞI", "ERİŞİM DIŞI"],
+            ["14:40 - 15:20", "ERİŞİM DIŞI", "ERİŞİM DIŞI", "ERİŞİM DIŞI", "ERİŞİM DIŞI", "ERİŞİM DIŞI"],
+            ["15:30 - 16:10", "ERİŞİM DIŞI", "ERİŞİM DIŞI", "ERİŞİM DIŞI", "ERİŞİM DIŞI", "ERİŞİM DIŞI"],
+            ["16:20 - 17:00", "ERİŞİM DIŞI", "ERİŞİM DIŞI", "ERİŞİM DIŞI", "ERİŞİM DIŞI", "ERİŞİM DIŞI"],
+            ["17:10 - 17:50", "ERİŞİM DIŞI", "ERİŞİM DIŞI", "ERİŞİM DIŞI", "ERİŞİM DIŞI", "ERİŞİM DIŞI"],
+            ["18:00 - 18:40", "ERİŞİM DIŞI", "ERİŞİM DIŞI", "ERİŞİM DIŞI", "ERİŞİM DIŞI", "ERİŞİM DIŞI"]
         ];
 
         let currentProfile = 'efe';
@@ -615,6 +566,15 @@
                 splash.style.display = 'none';
                 document.getElementById('selector-screen').classList.add('active');
             }, 600);
+        }
+
+        function goBackToSelector() {
+            document.getElementById('main-content').style.display = 'none';
+            const selector = document.getElementById('selector-screen');
+            selector.style.display = 'flex';
+            setTimeout(() => {
+                selector.classList.add('active');
+            }, 20);
         }
 
         function selectProfile(profile) {
@@ -631,13 +591,20 @@
             const socialCard = document.getElementById('social-card');
             const quickLinksCard = document.getElementById('quick-links-card');
             const lessonsCard = document.getElementById('lessons-card');
-            const princessBg = document.getElementById('princess-bg-ticker');
             const exitAssistantCard = document.getElementById('exit-assistant-card');
             const mainTimerLbl = document.getElementById('lbl-main-timer');
+            const infoSevgili = document.getElementById('info-sevgili');
+            const titleDogum = document.getElementById('title-dogum');
+            const infoDogum = document.getElementById('info-dogum');
             const dogumCardItem = document.getElementById('dogum-countdown-item');
             const efeDogumCardItem = document.getElementById('efe-dogum-countdown-item');
             const tbody = document.getElementById('schedule-tbody');
             tbody.innerHTML = "";
+
+            mainTimerLbl.innerText = "ERİŞİM DIŞI";
+            infoSevgili.innerText = "ERİŞİM DIŞI";
+            titleDogum.innerText = "ERİŞİM DIŞI";
+            infoDogum.innerText = "ERİŞİM DIŞI";
 
             let activeSchedule = efeSchedule;
 
@@ -647,35 +614,29 @@
                 socialCard.style.display = "block";
                 quickLinksCard.style.display = "block";
                 lessonsCard.style.display = "block";
-                princessBg.style.display = "none";
                 exitAssistantCard.style.display = "none";
                 dogumCardItem.style.display = "block";
                 efeDogumCardItem.style.display = "none";
-                mainTimerLbl.innerText = "Sevgili Olma Tarihi ❤️";
                 activeSchedule = efeSchedule;
             } else if (profile === 'sultan') {
-                titleEl.innerText = "Hoş Geldin Prenses ✨";
-                subtitleEl.innerText = "Yönetim Bilişim Sistemleri • Özel Ders Programı";
-                socialCard.style.display = "block";
+                titleEl.innerText = "ERİŞİM DIŞI";
+                subtitleEl.innerText = "ERİŞİM DIŞI";
+                socialCard.style.display = "none";
                 quickLinksCard.style.display = "none";
                 lessonsCard.style.display = "block";
-                princessBg.style.display = "flex";
                 exitAssistantCard.style.display = "none";
                 dogumCardItem.style.display = "block";
                 efeDogumCardItem.style.display = "none";
-                mainTimerLbl.innerText = "Sevgili Olma Tarihi ❤️";
-                activeSchedule = prensesSchedule;
+                activeSchedule = lockedSchedule;
             } else if (profile === 'ortak') {
-                titleEl.innerText = "Ortak Kontrol Paneli";
-                subtitleEl.innerText = "Birlikte Yaşam ve Plan Alanı";
+                titleEl.innerText = "ERİŞİM DIŞI";
+                subtitleEl.innerText = "ERİŞİM DIŞI";
                 socialCard.style.display = "none";
                 quickLinksCard.style.display = "none";
                 lessonsCard.style.display = "none";
-                princessBg.style.display = "none";
                 exitAssistantCard.style.display = "block";
-                dogumCardItem.style.display = "block"; // Sevgilinin doğum günü
-                efeDogumCardItem.style.display = "block"; // Senin doğum günün
-                mainTimerLbl.innerText = "Birlikte Geçen Süremiz 💕";
+                dogumCardItem.style.display = "block";
+                efeDogumCardItem.style.display = "block";
                 updateExitAssistant();
             }
 
@@ -693,6 +654,11 @@
                             td.innerText = "-";
                             td.style.textAlign = "center";
                             td.style.color = "var(--text-muted)";
+                        } else if (cellData === "ERİŞİM DIŞI") {
+                            td.innerText = "ERİŞİM DIŞI";
+                            td.style.textAlign = "center";
+                            td.style.color = "#f87171";
+                            td.style.fontWeight = "700";
                         } else {
                             let div = document.createElement('div');
                             div.className = "lesson-cell";
@@ -707,146 +673,68 @@
             updateCountdowns();
         }
 
-        function goBackToSelector() {
-            document.getElementById('main-content').style.display = 'none';
-            const selector = document.getElementById('selector-screen');
-            selector.style.display = 'flex';
-            setTimeout(() => {
-                selector.classList.add('active');
-            }, 50);
-        }
+        function getDayExitInfo(schedule, dayIndex) {
+            if (dayIndex < 1 || dayIndex > 5) {
+                return "Bugün hafta sonu, ders yok.";
+            }
 
-        function getDayScheduleInfo(schedule, dayIndex, isPrenses = false) {
-            let firstTime = null;
-            let lastTime = null;
+            const slots = [];
             schedule.forEach(row => {
-                let cell = row[dayIndex];
+                const cell = row[dayIndex];
                 if (cell && cell !== "-") {
-                    // Eğer prensesin programıysa ve gün Cuma (index 5) ise, Dijital Medya online dersini çıkış saatinden hariç tut
-                    if (isPrenses && dayIndex === 5 && (row[0].startsWith("17:10") || row[0].startsWith("18:00"))) {
-                        return; 
-                    }
-                    let timePart = row[0].split(" - ");
-                    let start = timePart[0];
-                    let end = timePart[1];
-                    if (!firstTime) firstTime = start;
-                    lastTime = end;
+                    const [start, end] = row[0].split(" - ");
+                    slots.push({ start, end });
                 }
             });
-            return { first: firstTime, last: lastTime };
+
+            if (slots.length === 0) {
+                return "Bugün ders görünmüyor.";
+            }
+
+            const firstStart = slots[0].start;
+            const lastEnd = slots[slots.length - 1].end;
+            return `İlk ders: <strong>${firstStart}</strong><br>Kampüsten çıkış: <strong>${lastEnd}</strong>`;
         }
 
         function updateExitAssistant() {
-            let jsDay = new Date().getDay();
-            let tableDayIndex = jsDay;
+            const todayDay = new Date().getDay();
+            document.getElementById('efe-today-status').innerHTML = getDayExitInfo(efeSchedule, todayDay);
+            document.getElementById('prenses-today-status').innerHTML = "ERİŞİM DIŞI";
+        }
 
-            if (tableDayIndex < 1 || tableDayIndex > 5) {
-                document.getElementById('efe-today-status').innerText = "Bugün hafta sonu, ders yok! 🎉";
-                document.getElementById('prenses-today-status').innerText = "Bugün hafta sonu, ders yok! 🎉";
-                return;
+        function formatCountdown(month, day, now) {
+            let year = now.getFullYear();
+            let target = new Date(year, month - 1, day, 0, 0, 0);
+            if (target <= now) {
+                target = new Date(year + 1, month - 1, day, 0, 0, 0);
             }
-
-            let efeInfo = getDayScheduleInfo(efeSchedule, tableDayIndex, false);
-            let prensesInfo = getDayScheduleInfo(prensesSchedule, tableDayIndex, true);
-
-            let efeText = efeInfo.first ? `İlk Ders: ${efeInfo.first}<br>Son Çıkış: <b>${efeInfo.last}</b>` : "Bugün dersi yok 😊";
-            let prensesText = prensesInfo.first ? `İlk Ders: ${prensesInfo.first}<br>Son Çıkış: <b>${prensesInfo.last}</b>` : "Bugün dersi yok 😊";
-
-            document.getElementById('efe-today-status').innerHTML = efeText;
-            document.getElementById('prenses-today-status').innerHTML = prensesText;
+            let diff = target - now;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            diff %= (1000 * 60 * 60 * 24);
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            diff %= (1000 * 60 * 60);
+            const minutes = Math.floor(diff / (1000 * 60));
+            const seconds = Math.floor((diff / 1000) % 60);
+            return `${days} gün ${hours} sa ${minutes} dk ${seconds} sn`;
         }
 
         function updateCountdowns() {
             const now = new Date();
-            const startDate = new Date(2026, 2, 8, 0, 0, 0); // 8 Mart 2026
+            const sevgiliEl = document.getElementById('timer-sevgili');
+            const dogumEl = document.getElementById('timer-dogum');
+            const efeDogumEl = document.getElementById('timer-efe-dogum');
 
-            if (currentProfile === 'ortak') {
-                const diff = now - startDate;
-                if (diff > 0) {
-                    const secondsTotal = Math.floor(diff / 1000);
-                    const minutesTotal = Math.floor(secondsTotal / 60);
-                    const hoursTotal = Math.floor(minutesTotal / 60);
-
-                    let years = now.getFullYear() - startDate.getFullYear();
-                    let months = now.getMonth() - startDate.getMonth();
-                    let days = now.getDate() - startDate.getDate();
-
-                    if (days < 0) {
-                        months--;
-                        let prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
-                        days += prevMonth.getDate();
-                    }
-                    if (months < 0) {
-                        years--;
-                        months += 12;
-                    }
-
-                    const remHours = hoursTotal % 24;
-                    const remMinutes = minutesTotal % 60;
-                    const remSeconds = secondsTotal % 60;
-
-                    document.getElementById('info-sevgili').innerText = `8 Mart 2026'dan Beri`;
-                    document.getElementById('timer-sevgili').innerHTML = 
-                        `${years} yıl, ${months} ay, ${days} gün<br>${remHours} saat ${remMinutes} dk ${remSeconds} sn`;
-                }
-
-                // Sevgilinin Doğum Günü (26 Eylül)
-                let dogumGunu = new Date(now.getFullYear(), 8, 26, 0, 0, 0);
-                if (now > dogumGunu) {
-                    dogumGunu.setFullYear(now.getFullYear() + 1);
-                }
-                const dogumDiff = dogumGunu - now;
-                const dDays = Math.floor(dogumDiff / (1000 * 60 * 60 * 24));
-                const dHours = Math.floor((dogumDiff / (1000 * 60 * 60)) % 24);
-                const dMins = Math.floor((dogumDiff / 1000 / 60) % 60);
-                const dSecs = Math.floor((dogumDiff / 1000) % 60);
-                document.getElementById('timer-dogum').innerText = `${dDays} gün ${dHours} saat ${dMins} dk ${dSecs} sn`;
-
-                // Senin Doğum Günün (9 Ağustos)
-                let efeDogum = new Date(now.getFullYear(), 7, 9, 0, 0, 0);
-                if (now > efeDogum) {
-                    efeDogum.setFullYear(now.getFullYear() + 1);
-                }
-                const efeDogumDiff = efeDogum - now;
-                const eDays = Math.floor(efeDogumDiff / (1000 * 60 * 60 * 24));
-                const eHours = Math.floor((efeDogumDiff / (1000 * 60 * 60)) % 24);
-                const eMins = Math.floor((efeDogumDiff / 1000 / 60) % 60);
-                const eSecs = Math.floor((efeDogumDiff / 1000) % 60);
-                document.getElementById('timer-efe-dogum').innerText = `${eDays} gün ${eHours} saat ${eMins} dk ${eSecs} sn`;
-
-            } else {
-                let sonrakiYilDonumu = new Date(2027, 2, 8, 0, 0, 0);
-                const diff = sonrakiYilDonumu - now;
-                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-                const minutes = Math.floor((diff / 1000 / 60) % 60);
-                const seconds = Math.floor((diff / 1000) % 60);
-
-                document.getElementById('info-sevgili').innerText = `Başlangıç: 8 Mart 2026 (Yıl Dönümüne Kalan)`;
-                document.getElementById('timer-sevgili').innerText = `${days} gün ${hours} saat ${minutes} dk ${seconds} sn`;
-
-                let dogumGunu;
-                if (currentProfile === 'sultan') {
-                    dogumGunu = new Date(now.getFullYear(), 7, 9, 0, 0, 0);
-                } else {
-                    dogumGunu = new Date(now.getFullYear(), 8, 26, 0, 0, 0);
-                }
-
-                if (now > dogumGunu) {
-                    dogumGunu.setFullYear(now.getFullYear() + 1);
-                }
-
-                const dogumDiff = dogumGunu - now;
-                const dDays = Math.floor(dogumDiff / (1000 * 60 * 60 * 24));
-                const dHours = Math.floor((dogumDiff / (1000 * 60 * 60)) % 24);
-                const dMins = Math.floor((dogumDiff / 1000 / 60) % 60);
-                const dSecs = Math.floor((dogumDiff / 1000) % 60);
-
-                document.getElementById('timer-dogum').innerText = `${dDays} gün ${dHours} saat ${dMins} dk ${dSecs} sn`;
-            }
+            if (sevgiliEl) sevgiliEl.innerText = "ERİŞİM DIŞI";
+            if (dogumEl) dogumEl.innerText = "ERİŞİM DIŞI";
+            if (efeDogumEl) efeDogumEl.innerText = formatCountdown(8, 9, now);
         }
 
-        setInterval(updateCountdowns, 1000);
+        setInterval(() => {
+            updateCountdowns();
+            if (currentProfile === 'ortak') {
+                updateExitAssistant();
+            }
+        }, 1000);
     </script>
 </body>
 </html>
